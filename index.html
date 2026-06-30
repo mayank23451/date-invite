@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Priya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#1f1320;
+    --bg-deep-2:#2c1a26;
+    --paper:#f6ead9;
+    --paper-2:#f1e0cd;
+    --gold:#d4a857;
+    --gold-soft:#e9c98a;
+    --rose:#d97f72;
+    --ink:#3a2230;
+    --muted:#8b6f73;
+    --blush:#f3e3e1;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 70% 50% at 20% 0%, rgba(217,127,114,0.22), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 15%, rgba(212,168,87,0.18), transparent 60%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(217,127,114,0.20), transparent 65%),
+      linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-deep-2) 100%);
+    font-family:'Outfit', sans-serif;
+    color:var(--blush);
+    overflow-x:hidden;
+    position:relative;
+    padding:64px 20px 80px;
+  }
+
+  /* soft candlelight flicker + vignette, for a warmer, more romantic glow */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(circle at 50% 62%, rgba(233,201,138,0.16), transparent 45%),
+      radial-gradient(circle at 50% 50%, transparent 35%, rgba(12,7,13,0.62) 100%);
+    animation: candle-flicker 5.5s ease-in-out infinite;
+  }
+  @keyframes candle-flicker{
+    0%, 100%{ opacity:1; }
+    45%{ opacity:0.88; }
+    60%{ opacity:0.96; }
+    80%{ opacity:0.84; }
+  }
+
+  /* ambient floating petals */
+  .petal{
+    position:fixed;
+    top:-5%;
+    width:10px;
+    height:10px;
+    background:var(--rose);
+    opacity:0.35;
+    border-radius:0 50% 50% 50%;
+    transform:rotate(45deg);
+    pointer-events:none;
+    animation: drift linear infinite;
+    z-index:0;
+  }
+  @keyframes drift{
+    0%{ transform:translateY(0) translateX(0) rotate(45deg); opacity:0; }
+    10%{ opacity:0.4; }
+    90%{ opacity:0.3; }
+    100%{ transform:translateY(110vh) translateX(40px) rotate(200deg); opacity:0; }
+  }
+
+  /* twinkling gold sparks, candlelit-ambiance */
+  .spark{
+    position:fixed;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:var(--gold-soft);
+    box-shadow:0 0 7px 1.5px rgba(233,201,138,0.75);
+    pointer-events:none;
+    z-index:0;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%, 100%{ opacity:0.12; transform:scale(0.7); }
+    50%{ opacity:0.95; transform:scale(1.4); }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:560px;
+    margin:0 auto;
+  }
+
+  .eyebrow{
+    text-align:center;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-soft);
+    margin-bottom:36px;
+    font-weight:500;
+  }
+
+  /* --- the wax seal / play button (signature element) --- */
+  .seal-zone{
+    display:flex;
+    justify-content:center;
+    margin-bottom:-58px;
+    position:relative;
+    z-index:3;
+  }
+  .seal{
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    position:relative;
+    background:
+      radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 45%, #a9772f 100%);
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.45),
+      0 0 0 6px rgba(246,234,217,0.06),
+      inset 0 2px 4px rgba(255,255,255,0.35),
+      inset 0 -6px 10px rgba(0,0,0,0.35);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s ease;
+  }
+  .seal:hover{ transform:scale(1.04); }
+  .seal:active{ transform:scale(0.97); }
+  .seal.is-playing{
+    animation: seal-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes seal-pulse{
+    0%,100%{ box-shadow:0 10px 30px rgba(0,0,0,0.45), 0 0 0 6px rgba(246,234,217,0.06), inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -6px 10px rgba(0,0,0,0.35); }
+    50%{ box-shadow:0 10px 38px rgba(217,127,114,0.45), 0 0 0 10px rgba(217,127,114,0.10), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -6px 10px rgba(0,0,0,0.35); }
+  }
+  .seal-ring{
+    position:absolute;
+    inset:-7px;
+    border-radius:50%;
+    border:1.5px solid rgba(212,168,87,0.0);
+    transition: border-color 0.3s ease;
+  }
+  .seal.is-playing .seal-ring{
+    border-color: rgba(212,168,87,0.55);
+    animation: ring-spin 6s linear infinite;
+  }
+  @keyframes ring-spin{
+    0%{ transform:rotate(0deg); }
+    100%{ transform:rotate(360deg); }
+  }
+  .seal-ring::after{
+    content:'';
+    position:absolute;
+    top:-2px;
+    left:50%;
+    width:4px;
+    height:4px;
+    margin-left:-2px;
+    border-radius:50%;
+    background:var(--gold-soft);
+    box-shadow:0 0 6px 1px var(--gold-soft);
+  }
+  .seal svg{ width:30px; height:30px; }
+  .seal .icon-play{ fill:#3a2410; margin-left:3px; }
+  .seal .icon-pause{ fill:#3a2410; }
+  .seal .icon-pause{ display:none; }
+  .seal.is-playing .icon-play{ display:none; }
+  .seal.is-playing .icon-pause{ display:block; }
+
+  .seal-label{
+    text-align:center;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:8px;
+    margin-bottom:40px;
+  }
+
+  /* --- the letter card --- */
+  .letter{
+    background: var(--paper);
+    background-image: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    color:var(--ink);
+    border-radius:6px;
+    padding:64px 40px 44px;
+    position:relative;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.55),
+      0 2px 0 rgba(255,255,255,0.5) inset;
+    transform: rotate(-0.6deg);
+  }
+  .letter::before{
+    content:'';
+    position:absolute;
+    inset:14px;
+    border:1px solid rgba(58,34,48,0.12);
+    border-radius:3px;
+    pointer-events:none;
+  }
+
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(28px, 6vw, 38px);
+    line-height:1.15;
+    text-align:center;
+    margin:0 0 28px;
+    color:var(--ink);
+  }
+
+  .note p{
+    font-size:16px;
+    line-height:1.75;
+    margin:0 0 18px;
+    color:#4a3138;
+  }
+  .note p:last-of-type{ margin-bottom:0; }
+
+  .sign-off{
+    margin-top:36px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:18px;
+    color:var(--ink);
+    text-align:right;
+  }
+
+  .flourish{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:56px 0 40px;
+    color:var(--gold-soft);
+  }
+  .flourish .line{
+    height:1px;
+    width:60px;
+    background:linear-gradient(90deg, transparent, var(--gold-soft));
+  }
+  .flourish .line.right{ background:linear-gradient(90deg, var(--gold-soft), transparent); }
+  .flourish svg{ width:16px; height:16px; opacity:0.85; }
+
+  /* --- second date invite card --- */
+  .invite{
+    background: rgba(246,234,217,0.04);
+    border:1px solid rgba(212,168,87,0.28);
+    border-radius:10px;
+    padding:38px 32px 34px;
+    text-align:center;
+    backdrop-filter: blur(2px);
+  }
+  .invite .eyebrow-small{
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:10px;
+  }
+  .invite h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(24px, 5vw, 30px);
+    margin:0 0 14px;
+    color:var(--blush);
+  }
+  .invite p{
+    font-size:15px;
+    line-height:1.7;
+    color:rgba(243,227,225,0.75);
+    margin:0 0 6px;
+    max-width:380px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .invite .when{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin:18px 0 26px;
+    padding:9px 18px;
+    border:1px solid rgba(212,168,87,0.4);
+    border-radius:99px;
+    font-size:13.5px;
+    letter-spacing:0.02em;
+    color:var(--gold-soft);
+  }
+
+  .actions-zone{
+    position:relative;
+    min-height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .actions{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Outfit', sans-serif;
+    font-size:14.5px;
+    font-weight:500;
+    padding:13px 26px;
+    border-radius:99px;
+    border:none;
+    cursor:pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+  .btn:active{ transform:scale(0.96); }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color:#3a2410;
+    box-shadow:0 8px 20px -6px rgba(212,168,87,0.55);
+  }
+  .btn-primary:hover{ box-shadow:0 10px 24px -4px rgba(212,168,87,0.7); }
+  .btn-ghost{
+    background:transparent;
+    color:rgba(243,227,225,0.65);
+    border:1px solid rgba(243,227,225,0.22);
+  }
+  .btn-ghost:hover{ border-color:rgba(243,227,225,0.4); color:var(--blush); }
+
+  /* the "Let's find another time" button — once woken, it can't be caught */
+  #laterBtn.dodging{
+    position:absolute;
+    z-index:5;
+    transition: left 0.28s cubic-bezier(.34,1.56,.64,1), top 0.28s cubic-bezier(.34,1.56,.64,1), transform 0.28s ease;
+  }
+  #laterBtn.dodging:hover{ transform:scale(1.06) rotate(-2deg); }
+
+  .reply{
+    margin-top:22px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--gold-soft);
+    opacity:0;
+    transform:translateY(6px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    min-height:24px;
+  }
+  .reply.show{ opacity:1; transform:translateY(0); }
+
+  footer{
+    text-align:center;
+    margin-top:48px;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(243,227,225,0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .petal, .spark, .seal.is-playing, .seal-ring, body::before{ animation:none !important; }
+  }
+
+  @media (max-width:420px){
+    .letter{ padding:54px 24px 36px; }
+    .invite{ padding:30px 22px 28px; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold-soft);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="eyebrow">A note for Priya</div>
+
+  <div class="seal-zone">
+    <button class="seal" id="sealBtn" aria-pressed="false" aria-label="Play our tune">
+      <div class="seal-ring"></div>
+      <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+  <div class="seal-label" id="sealLabel">Tap to play our tune</div>
+
+  <div class="letter">
+    <h1>Still thinking about<br>last night</h1>
+    <div class="note">
+      <p>From the first terrible joke over the menu to the part where neither of us wanted to be the one to say "I should probably get going" — thank you for a genuinely lovely evening, Priya.</p>
+      <p>It's rare to talk that easily with someone for the first time. No lulls, no checking my phone under the table, just good conversation and a few too many laughs at things that weren't actually that funny.</p>
+      <p>I'm already my curly tail and waiting to see that pretty smile again.</p>
+    </div>
+    <div class="sign-off">— can't stop smiling</div>
+  </div>
+
+  <div class="flourish">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.1 2.2 4 6 4c2 0 3.6 1.1 4.5 2.7C11.4 5.1 13 4 15 4c3.8 0 5.6 4.1 4 7.7C19.5 16.4 12 21 12 21z"/></svg>
+    <span class="line right"></span>
+  </div>
+
+  <div class="invite">
+    <div class="eyebrow-small">Let me meet my curly tail again</div>
+    <h2>Same energy,<br>new spot</h2>
+    <p>No agenda beyond more conversation and possibly fewer terrible jokes. I'm thinking:</p>
+    <div class="when">
+      ✦ Saturday, 7:00pm — I'll pick somewhere good
+    </div>
+    <div class="actions-zone" id="dodgeZone">
+      <div class="actions">
+        <button class="btn btn-primary" id="yesBtn">I'm in</button>
+        <button class="btn btn-ghost" id="laterBtn">Let's find another time</button>
+      </div>
+    </div>
+    <div class="reply" id="replyText"></div>
+  </div>
+
+  <footer>with thanks, and a little bit of butterflies</footer>
+</div>
+
+<script>
+  // ---- ambient floating petals ----
+  const petalCount = 14;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (14 + Math.random()*10) + 's';
+    p.style.animationDelay = (Math.random()*14) + 's';
+    p.style.width = p.style.height = (6 + Math.random()*7) + 'px';
+    p.style.background = Math.random() > 0.5 ? 'var(--rose)' : 'var(--gold)';
+    document.body.appendChild(p);
+  }
+
+  // ---- twinkling sparks for a candlelit, romantic ambiance ----
+  const sparkCount = 22;
+  for(let i=0;i<sparkCount;i++){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDuration = (2.5 + Math.random()*3.5) + 's';
+    s.style.animationDelay = (Math.random()*4) + 's';
+    document.body.appendChild(s);
+  }
+
+  // ---- synthesized "our tune" melody via Web Audio API ----
+  let audioCtx = null;
+  let isPlaying = false;
+  let loopTimeout = null;
+
+  // a gentle, waltz-like little motif (frequencies in Hz)
+  const melody = [
+    { f: 523.25, d: 0.35 }, // C5
+    { f: 659.25, d: 0.35 }, // E5
+    { f: 783.99, d: 0.55 }, // G5
+    { f: 659.25, d: 0.35 }, // E5
+    { f: 587.33, d: 0.35 }, // D5
+    { f: 523.25, d: 0.7  }, // C5
+    { f: 0,      d: 0.3  }, // rest
+    { f: 440.00, d: 0.35 }, // A4
+    { f: 523.25, d: 0.35 }, // C5
+    { f: 587.33, d: 0.7  }, // D5
+    { f: 0,      d: 0.5  }, // rest
+  ];
+  const loopGap = 0.6; // seconds of silence between loops
+
+  function playTone(freq, startTime, duration){
+    if(!freq) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(0.22, startTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function scheduleLoop(){
+    if(!isPlaying) return;
+    let t = audioCtx.currentTime + 0.05;
+    let totalDur = 0;
+    melody.forEach(note => {
+      playTone(note.f, t, note.d * 0.92);
+      t += note.d;
+      totalDur += note.d;
+    });
+    totalDur += loopGap;
+    loopTimeout = setTimeout(scheduleLoop, totalDur * 1000);
+  }
+
+  const sealBtn = document.getElementById('sealBtn');
+  const sealLabel = document.getElementById('sealLabel');
+
+  sealBtn.addEventListener('click', () => {
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if(audioCtx.state === 'suspended'){
+      audioCtx.resume();
+    }
+
+    isPlaying = !isPlaying;
+    sealBtn.classList.toggle('is-playing', isPlaying);
+    sealBtn.setAttribute('aria-pressed', String(isPlaying));
+
+    if(isPlaying){
+      sealLabel.textContent = 'Our tune ♪';
+      scheduleLoop();
+    } else {
+      sealLabel.textContent = 'Tap to play our tune';
+      clearTimeout(loopTimeout);
+    }
+  });
+
+  // ---- RSVP buttons ----
+  const replyText = document.getElementById('replyText');
+  const yesBtn = document.getElementById('yesBtn');
+  const laterBtn = document.getElementById('laterBtn');
+  const dodgeZone = document.getElementById('dodgeZone');
+
+  yesBtn.addEventListener('click', () => {
+    replyText.textContent = '"Yes." — best text I\'ll get all week.';
+    replyText.classList.add('show');
+  });
+
+  // "Let's find another time" runs away the moment you go near it —
+  // Saturday is the only option on the table.
+  const dodgeMessages = [
+    "Nice try.",
+    "Nope — not happening.",
+    "This button has commitment issues.",
+    "Saturday it is, apparently.",
+    "You're surprisingly persistent.",
+    "Okay now you're just chasing it.",
+    "It's faster than you. Sorry."
+  ];
+  let dodgeAttempts = 0;
+
+  function dodgeButton(){
+    laterBtn.classList.add('dodging');
+
+    const zoneRect = dodgeZone.getBoundingClientRect();
+    const btnW = laterBtn.offsetWidth;
+    const btnH = laterBtn.offsetHeight;
+
+    const maxLeft = Math.max(zoneRect.width - btnW - 16, 8);
+    const maxTop = Math.max(zoneRect.height - btnH - 16, 8);
+
+    const newLeft = 8 + Math.random() * maxLeft;
+    const newTop = 8 + Math.random() * maxTop;
+
+    laterBtn.style.left = newLeft + 'px';
+    laterBtn.style.top = newTop + 'px';
+
+    const msg = dodgeMessages[Math.min(dodgeAttempts, dodgeMessages.length - 1)];
+    replyText.textContent = msg;
+    replyText.classList.add('show');
+    dodgeAttempts++;
+  }
+
+  laterBtn.addEventListener('mouseenter', dodgeButton);
+  laterBtn.addEventListener('focus', dodgeButton);
+  laterBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    dodgeButton();
+  }, { passive: false });
+  laterBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    dodgeButton();
+  });
+
+  window.addEventListener('resize', () => {
+    if(laterBtn.classList.contains('dodging')) dodgeButton();
+  });
+</script>
+
+</body>
+</html>
